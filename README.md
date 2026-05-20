@@ -98,7 +98,8 @@ Planned upgrades include:
 
 ## Main Dashboard View
 
-(Add screenshot here)
+<img width="1897" height="937" alt="dashboard-main" src="https://github.com/user-attachments/assets/2b3b5075-2fb4-4ed1-a27b-6c4d141fa5ab" />
+
 
 ---
 
