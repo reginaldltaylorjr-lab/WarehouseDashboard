@@ -1,0 +1,163 @@
+﻿@model WarehouseDashboard.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Warehouse Dashboard";
+}
+
+<p class="text-muted">
+    Last Updated: @DateTime.Now
+</p>
+
+<h1>Warehouse Dashboard</h1>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h5>Total Carriers</h5>
+            <h2>@Model.TotalCarriers</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h5>Connected</h5>
+            <h2>@Model.ConnectedCarriers</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h5>Alive</h5>
+            <h2>@Model.AliveCarriers</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h5>Active Alarms</h5>
+            <h2>@Model.ActiveAlarmCount</h2>
+        </div>
+    </div>
+</div>
+
+<form method="get" class="row mb-4">
+    <div classaction="col-md-4">
+        <input type="text" name="searchTerm" class="form-control" placeholder="Search carrier name..." />
+    </div>
+
+    <div class="col-md-3">
+        <select name="areaFilter" class="form-select">
+            <option value="">All Areas</option>
+            <option value="Inbound">Inbound</option>
+            <option value="Outbound">Outbound</option>
+            <option value="Storage">Storage</option>
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <select name="statusFilter" class="form-select">
+            <option value="">All Statuses</option>
+            <option value="Connected">Connected</option>
+            <option value="Disconnected">Disconnected</option>
+            <option value="Alive">Alive</option>
+            <option value="NotAlive">Not Alive</option>
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Filter</button>
+    </div>
+
+</form>
+
+<h3>Carrier Status</h3>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Carrier</th>
+            <th>Area</th>
+            <th>Connected</th>
+            <th>Alive</th>
+            <th>Mode</th>
+            <th>Last Heartbeat</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var carrier in Model.Carriers)
+        {
+            <tr>
+                <td>@carrier.Name</td>
+                <td>@carrier.Area</td>
+                <td>@if (carrier.IsConnected)
+                    {
+                        <span class="badge bg-success">Connected</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Disconnected</span>
+                    }
+                </td>
+                <td>@if (carrier.IsAlive)
+                    {
+                        <span class="badge bg-success">Alive</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Not Alive</span>
+                    }
+                </td>
+                <td>@if (carrier.Mode == "Auto")
+                    {
+                        <span class="badge bg-success">Auto</span>
+                    }
+                    else if (carrier.Mode == "Manual")
+                    {
+                        <span class="badge bg-warning text-dark">Manual</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">@carrier.Mode</span>
+                    }
+                </td>
+                <td>@carrier.LastHeartbeat</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3>Active Alarms</h3>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Carrier</th>
+            <th>Message</th>
+            <th>Severity</th>
+            <th>Created</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var alarm in Model.ActiveAlarms)
+        {
+            <tr>
+                <td>@alarm.CarrierName</td>
+                <td>@alarm.Message</td>
+                <td>@if (alarm.Severity == "Critical")
+                    {
+                        <span class="badge bg-danger">Critical</span>
+                    }
+                    else if (alarm.Severity == "High")
+                    {
+                        <span class="badge bg-warning text-dark">High</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">@alarm.Severity</span>
+                    }
+                </td>
+                <td>@alarm.CreatedAt</td>
+            </tr>
+        }
+    </tbody>
+</table>
