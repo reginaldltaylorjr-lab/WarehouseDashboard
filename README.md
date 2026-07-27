@@ -1,3 +1,7 @@
+Live demo: https://warehousedashboard.azurewebsites.net/
+
+---
+
 # Warehouse Dashboard
 
 An ASP.NET Core MVC warehouse monitoring dashboard built to simulate real-world operational software used in industrial automation and warehouse management environments.
