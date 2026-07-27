@@ -16,6 +16,8 @@ using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<WarehouseDbContext>();
 
+    context.Database.Migrate();
+
     if (!context.Carriers.Any())
     {
         context.Carriers.AddRange(
